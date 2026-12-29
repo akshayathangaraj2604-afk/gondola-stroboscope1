@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Gondola Stroboscope</title>
+  <title>Gondola Stroboscope — Mountain Aerial Tramway</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
 
     <main class="stage-wrapper">
       <div id="game-container" class="game-container">
-        <canvas id="game-canvas" aria-label="Gondola Stroboscope Game Canvas"></canvas>
+        <canvas id="game-canvas" aria-label="Mountain Aerial Tramway Canvas"></canvas>
 
         <!-- In-game HUD -->
         <div id="hud" class="hud hidden" aria-live="polite">
@@ -45,7 +45,7 @@
           </div>
 
           <div class="hud-center">
-            <div class="strobe-meter" title="Strobe Energy (Press Space to Freeze)">
+            <div class="strobe-meter" title="Strobe Energy (Press Space to Freeze Gears)">
               <span class="stat-label">STROBE</span>
               <div class="meter-track">
                 <div id="hud-strobe-bar" class="meter-fill"></div>
@@ -54,58 +54,130 @@
           </div>
 
           <div class="hud-right">
+            <div class="stat-pill level-pill">
+              <span class="stat-label">STAGE</span>
+              <span id="hud-level" class="stat-value">Sunny Valley</span>
+            </div>
             <div class="stat-pill">
-              <span class="stat-label">HULL</span>
-              <span id="hud-hull" class="hull-hearts" aria-label="Hull Integrity"></span>
+              <span class="stat-label">CABIN</span>
+              <span id="hud-hull" class="hull-hearts" aria-label="Cabin Integrity"></span>
             </div>
           </div>
         </div>
 
-        <!-- Start Overlay -->
-        <section id="screen-start" class="overlay-card">
-          <p class="eyebrow">NOCTURNAL CANAL ARCADE</p>
-          <h2>Gondola Stroboscope</h2>
+        <!-- Start Screen -->
+        <section id="screen-start" class="overlay-card start-card">
+          <div class="title-badge">ALPINE AERIAL TRAMWAY</div>
+          <h2 class="game-title">Gondola Stroboscope</h2>
           <p class="subtitle">
-            Glide through the moonlit Venetian canal under rhythmic strobe flashes.
-            Collect glowing lanterns, dodge submerged hazards, and trigger
-            <strong>Strobe Freeze</strong> to halt spinning obstacles in their tracks.
+            Glide across mountain cables, collect golden tokens, and freeze
+            rotating gears with your stroboscope!
+          </p>
+
+          <div class="selected-level-chip">
+            <span>Selected Level:</span>
+            <strong id="start-selected-level">Sunny Valley</strong>
+          </div>
+
+          <div class="start-menu-actions">
+            <button id="btn-start" class="primary-btn play-btn" type="button">
+              &#9654; Play
+            </button>
+            <div class="menu-sub-row">
+              <button id="btn-levels" class="secondary-btn" type="button">
+                Level Selection
+              </button>
+              <button id="btn-instructions" class="secondary-btn" type="button">
+                Instructions
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Instructions Modal -->
+        <section id="screen-instructions" class="overlay-card hidden">
+          <p class="eyebrow">HOW TO PLAY</p>
+          <h2>Tramway Instructions</h2>
+          <p class="subtitle">
+            Pilot your alpine gondola along the mountain cables. Dodge spinning
+            gears, oncoming cable cars, and mountain birds while collecting
+            golden gear tokens and strobe prisms.
           </p>
           <div class="controls-grid">
             <div class="control-item">
-              <kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd>
-              <span>Steer Gondola</span>
+              <kbd>W</kbd><kbd>S</kbd> or <kbd>&uarr;</kbd><kbd>&darr;</kbd>
+              <span>Switch Cable Height</span>
             </div>
             <div class="control-item">
-              <kbd>W</kbd><kbd>S</kbd> or <kbd>&uarr;</kbd><kbd>&darr;</kbd>
-              <span>Row Speed</span>
+              <kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd>
+              <span>Move Left / Right</span>
             </div>
             <div class="control-item">
               <kbd>Space</kbd>
-              <span>Strobe Freeze Pulse</span>
+              <span>Strobe Freeze Gears</span>
             </div>
             <div class="control-item">
               <kbd>P</kbd> / <kbd>M</kbd>
               <span>Pause / Mute</span>
             </div>
           </div>
-          <button id="btn-start" class="primary-btn" type="button">Launch Gondola</button>
+          <div class="btn-row">
+            <button id="btn-back-instructions" class="secondary-btn" type="button">Back</button>
+            <button id="btn-play-instructions" class="primary-btn" type="button">&#9654; Play</button>
+          </div>
+        </section>
+
+        <!-- Level Selection Modal -->
+        <section id="screen-levels" class="overlay-card hidden">
+          <p class="eyebrow">CHOOSE YOUR ROUTE</p>
+          <h2>Level Selection</h2>
+          <div class="level-list">
+            <button class="level-card selected" type="button" data-level="sunny">
+              <div class="level-card-head">
+                <strong>1. Sunny Valley</strong>
+                <span class="badge badge-easy">Easy</span>
+              </div>
+              <p>Gentle cable speed, calm strobe rhythm, ideal for scenic rides.</p>
+            </button>
+
+            <button class="level-card" type="button" data-level="alpine">
+              <div class="level-card-head">
+                <strong>2. Alpine Ridge</strong>
+                <span class="badge badge-med">Medium</span>
+              </div>
+              <p>Faster tramway cables, more spinning gears, 1.25x score bonus.</p>
+            </button>
+
+            <button class="level-card" type="button" data-level="summit">
+              <div class="level-card-head">
+                <strong>3. Summit Storm</strong>
+                <span class="badge badge-hard">Hard</span>
+              </div>
+              <p>High-speed peaks, rapid strobe pulses, 1.5x score multiplier!</p>
+            </button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-back-levels" class="secondary-btn" type="button">Back</button>
+            <button id="btn-play-levels" class="primary-btn" type="button">&#9654; Play Level</button>
+          </div>
         </section>
 
         <!-- Pause Overlay -->
         <section id="screen-pause" class="overlay-card hidden">
-          <p class="eyebrow">CANAL PAUSED</p>
-          <h2>Hold the Oars</h2>
-          <p class="subtitle">Take a breath. The strobe beacon awaits your command.</p>
+          <p class="eyebrow">TRAMWAY PAUSED</p>
+          <h2>Station Hold</h2>
+          <p class="subtitle">The mountain cables and station gears are standing by.</p>
           <div class="btn-row">
             <button id="btn-resume" class="primary-btn" type="button">Resume</button>
             <button id="btn-restart-pause" class="secondary-btn" type="button">Restart</button>
+            <button id="btn-menu-pause" class="secondary-btn" type="button">Main Menu</button>
           </div>
         </section>
 
         <!-- Game Over Overlay -->
         <section id="screen-gameover" class="overlay-card hidden">
-          <p class="eyebrow">VOYAGE ENDED</p>
-          <h2>Gondola Capsized</h2>
+          <p class="eyebrow">RIDE COMPLETE</p>
+          <h2>Cableway Halted</h2>
           <div class="summary-grid">
             <div class="summary-box">
               <span class="stat-label">FINAL SCORE</span>
@@ -116,7 +188,7 @@
               <strong id="final-best">0</strong>
             </div>
             <div class="summary-box">
-              <span class="stat-label">LANTERNS</span>
+              <span class="stat-label">TOKENS</span>
               <strong id="final-lanterns">0</strong>
             </div>
             <div class="summary-box">
@@ -124,15 +196,20 @@
               <strong id="final-combo">x1</strong>
             </div>
           </div>
-          <button id="btn-restart" class="primary-btn" type="button">Sail Again</button>
+          <div class="btn-row">
+            <button id="btn-restart" class="primary-btn" type="button">Ride Again</button>
+            <button id="btn-menu-gameover" class="secondary-btn" type="button">Main Menu</button>
+          </div>
         </section>
       </div>
 
       <!-- Mobile / Touch Controls -->
       <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
         <div class="touch-steer">
-          <button id="touch-left" class="touch-btn" type="button" aria-label="Steer Left">&larr;</button>
-          <button id="touch-right" class="touch-btn" type="button" aria-label="Steer Right">&rarr;</button>
+          <button id="touch-up" class="touch-btn" type="button" aria-label="Move Up">&uarr;</button>
+          <button id="touch-down" class="touch-btn" type="button" aria-label="Move Down">&darr;</button>
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">&larr;</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">&rarr;</button>
         </div>
         <button id="touch-pulse" class="touch-btn touch-pulse" type="button" aria-label="Strobe Freeze">
           STROBE
