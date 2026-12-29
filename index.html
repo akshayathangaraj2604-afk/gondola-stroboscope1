@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gondola Stroboscope</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <h1>Gondola Stroboscope</h1>
+      </div>
+      <div class="top-actions">
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound (M)">
+          <span id="mute-icon">Sound: ON</span>
+        </button>
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause Game" title="Pause (P)">
+          Pause
+        </button>
+      </div>
+    </header>
+
+    <main class="stage-wrapper">
+      <div id="game-container" class="game-container">
+        <canvas id="game-canvas" aria-label="Gondola Stroboscope Game Canvas"></canvas>
+
+        <!-- In-game HUD -->
+        <div id="hud" class="hud hidden" aria-live="polite">
+          <div class="hud-left">
+            <div class="stat-pill">
+              <span class="stat-label">SCORE</span>
+              <span id="hud-score" class="stat-value">0</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">BEST</span>
+              <span id="hud-best" class="stat-value">0</span>
+            </div>
+            <div id="combo-pill" class="stat-pill combo-pill hidden">
+              <span class="stat-label">SYNC</span>
+              <span id="hud-combo" class="stat-value">x1</span>
+            </div>
+          </div>
+
+          <div class="hud-center">
+            <div class="strobe-meter" title="Strobe Energy (Press Space to Freeze)">
+              <span class="stat-label">STROBE</span>
+              <div class="meter-track">
+                <div id="hud-strobe-bar" class="meter-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="stat-pill">
+              <span class="stat-label">HULL</span>
+              <span id="hud-hull" class="hull-hearts" aria-label="Hull Integrity"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Start Overlay -->
+        <section id="screen-start" class="overlay-card">
+          <p class="eyebrow">NOCTURNAL CANAL ARCADE</p>
+          <h2>Gondola Stroboscope</h2>
+          <p class="subtitle">
+            Glide through the moonlit Venetian canal under rhythmic strobe flashes.
+            Collect glowing lanterns, dodge submerged hazards, and trigger
+            <strong>Strobe Freeze</strong> to halt spinning obstacles in their tracks.
+          </p>
+          <div class="controls-grid">
+            <div class="control-item">
+              <kbd>A</kbd><kbd>D</kbd> or <kbd>&larr;</kbd><kbd>&rarr;</kbd>
+              <span>Steer Gondola</span>
+            </div>
+            <div class="control-item">
+              <kbd>W</kbd><kbd>S</kbd> or <kbd>&uarr;</kbd><kbd>&darr;</kbd>
+              <span>Row Speed</span>
+            </div>
+            <div class="control-item">
+              <kbd>Space</kbd>
+              <span>Strobe Freeze Pulse</span>
+            </div>
+            <div class="control-item">
+              <kbd>P</kbd> / <kbd>M</kbd>
+              <span>Pause / Mute</span>
+            </div>
+          </div>
+          <button id="btn-start" class="primary-btn" type="button">Launch Gondola</button>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section id="screen-pause" class="overlay-card hidden">
+          <p class="eyebrow">CANAL PAUSED</p>
+          <h2>Hold the Oars</h2>
+          <p class="subtitle">Take a breath. The strobe beacon awaits your command.</p>
+          <div class="btn-row">
+            <button id="btn-resume" class="primary-btn" type="button">Resume</button>
+            <button id="btn-restart-pause" class="secondary-btn" type="button">Restart</button>
+          </div>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <section id="screen-gameover" class="overlay-card hidden">
+          <p class="eyebrow">VOYAGE ENDED</p>
+          <h2>Gondola Capsized</h2>
+          <div class="summary-grid">
+            <div class="summary-box">
+              <span class="stat-label">FINAL SCORE</span>
+              <strong id="final-score">0</strong>
+            </div>
+            <div class="summary-box">
+              <span class="stat-label">BEST SCORE</span>
+              <strong id="final-best">0</strong>
+            </div>
+            <div class="summary-box">
+              <span class="stat-label">LANTERNS</span>
+              <strong id="final-lanterns">0</strong>
+            </div>
+            <div class="summary-box">
+              <span class="stat-label">MAX SYNC</span>
+              <strong id="final-combo">x1</strong>
+            </div>
+          </div>
+          <button id="btn-restart" class="primary-btn" type="button">Sail Again</button>
+        </section>
+      </div>
+
+      <!-- Mobile / Touch Controls -->
+      <div id="touch-controls" class="touch-controls" aria-label="Touch Controls">
+        <div class="touch-steer">
+          <button id="touch-left" class="touch-btn" type="button" aria-label="Steer Left">&larr;</button>
+          <button id="touch-right" class="touch-btn" type="button" aria-label="Steer Right">&rarr;</button>
+        </div>
+        <button id="touch-pulse" class="touch-btn touch-pulse" type="button" aria-label="Strobe Freeze">
+          STROBE
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/entities.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
